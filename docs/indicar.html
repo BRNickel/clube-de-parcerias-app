@@ -1719,7 +1719,14 @@ var PLATAFORMA = {
   hosts: ['brnapps.brnickel.com'],
   url: 'https://taicyccelmjjsiwzwltc.supabase.co',
   chaveAnon: '',
-  funcaoEnviar: 'https://taicyccelmjjsiwzwltc.supabase.co/functions/v1/clube_de_parcerias_api_receber_indicacao',
+  /* 🔴 A FUNÇÃO É A "_2" DESDE 01/12/2026. A primeira (`receber_indicacao`)
+     recusava o pacote v4 ("pacote v4 não é aceito (contrato v3)") e nenhum
+     envio pelo portal entrou de 30/09 a 01/12. O código dela não existia em
+     lugar nenhum para consertar; a "_2" foi reescrita e guardada no repositório
+     (`supabase/functions/receber_indicacao_2`). A antiga continua no ar, sem
+     uso, só para dar para voltar atrás. Subiu a versão do contrato? A "_2" não
+     tem teto de versão, mas faça um envio de verdade antes de publicar. */
+  funcaoEnviar: 'https://taicyccelmjjsiwzwltc.supabase.co/functions/v1/clube_de_parcerias_api_receber_indicacao_2',
   /* 🔴 O LOGIN É AUTOMÁTICO (medido em 15/09): sem sessão, o próprio formulário
      manda a pessoa para a conta Microsoft e ela volta PARA CÁ, com a sessão. O
      Supabase aceita este endereço como destino (testado). A raiz do app (`./`)
@@ -6176,7 +6183,7 @@ function selftest(){
     t('a chave configurada é a anon (papel "anon" no token), nunca a de serviço',
       /"role":"anon"/.test(atob(PLATAFORMA.chaveAnon.split('.')[1])));
     t('a função de envio e a saída manual estão configuradas',
-      /receber_indicacao$/.test(PLATAFORMA.funcaoEnviar) && PLATAFORMA.entrada === './');
+      /receber_indicacao_2$/.test(PLATAFORMA.funcaoEnviar) && PLATAFORMA.entrada === './');
     /* 🔴 e `meu_acesso` NÃO está mais aqui: era chamada em toda abertura e
        ninguém lia a resposta. Esta asserção existe para ela não voltar por
        distração, e para a próxima pessoa saber que a ausência é decisão.
